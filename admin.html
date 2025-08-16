@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Doctor Getaneh Tutoring</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <div class="max-w-6xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">Admin Dashboard</h1>
+    <div class="flex items-center gap-2 mb-4">
+      <input id="token" class="border rounded-xl p-2 w-80" placeholder="Admin Token" type="password">
+      <button id="connect" class="px-3 py-2 rounded-xl bg-black text-white">Connect</button>
+      <input id="search" class="border rounded-xl p-2 ml-auto" placeholder="Search...">
+      <a id="csv" class="px-3 py-2 rounded-xl border bg-white" href="#">Export CSV</a>
+    </div>
+    <div class="bg-white rounded-2xl border shadow-sm">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="text-left p-3">Ref</th>
+            <th class="text-left p-3">Student</th>
+            <th class="text-left p-3">Grade</th>
+            <th class="text-left p-3">Subjects</th>
+            <th class="text-left p-3">Email</th>
+            <th class="text-left p-3">Phone</th>
+            <th class="text-left p-3">Mode</th>
+            <th class="text-left p-3">Created</th>
+            <th class="p-3"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="p-4 text-center text-gray-500 hidden">No records.</div>
+    </div>
+  </div>
+
+<script>
+let TOKEN = "";
+const rowsEl = document.getElementById('rows');
+const emptyEl = document.getElementById('empty');
+document.getElementById('connect').addEventListener('click', () => {
+  TOKEN = document.getElementById('token').value.trim();
+  load();
+});
+document.getElementById('search').addEventListener('input', () => load());
+
+document.getElementById('csv').addEventListener('click', (e) => {
+  e.preventDefault();
+  if(!TOKEN){ alert('Enter token first.'); return; }
+  window.location = '/api/export.csv';
+  fetch('/api/registrations', { headers: { Authorization: 'Bearer ' + TOKEN } }); // keep session warm
+});
+
+async function load() {
+  rowsEl.innerHTML = '';
+  emptyEl.classList.add('hidden');
+  const q = document.getElementById('search').value;
+  try {
+    const res = await fetch('/api/registrations' + (q ? ('?q=' + encodeURIComponent(q)) : ''), {
+      headers: { Authorization: 'Bearer ' + TOKEN }
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) { alert('Unauthorized or error.'); return; }
+    if (!data.data.length) { emptyEl.classList.remove('hidden'); return; }
+    for (const r of data.data) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="p-3 font-mono">${r.ref}</td>
+        <td class="p-3">${r.student_name}</td>
+        <td class="p-3">${r.grade}</td>
+        <td class="p-3">${r.subjects.join(', ')}</td>
+        <td class="p-3">${r.email}</td>
+        <td class="p-3">${r.phone}</td>
+        <td class="p-3">${r.preferred_mode}</td>
+        <td class="p-3">${new Date(r.created_at).toLocaleString()}</td>
+        <td class="p-3 text-right">
+          <button data-id="${r.id}" class="del px-2 py-1 rounded bg-red-600 text-white">Delete</button>
+        </td>
+      `;
+      rowsEl.appendChild(tr);
+    }
+    document.querySelectorAll('.del').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this record?')) return;
+        const id = btn.getAttribute('data-id');
+        const res = await fetch('/api/registrations/' + id, {
+          method: 'DELETE',
+          headers: { Authorization: 'Bearer ' + TOKEN }
+        });
+        if (res.ok) load();
+      });
+    });
+  } catch (e) {
+    alert('Network error.');
+  }
+}
+</script>
+</body>
+</html>

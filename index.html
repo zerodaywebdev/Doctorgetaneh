@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctor Getaneh Tutoring — Grades 9–12</title>
+  <meta name="description" content="Personalized tutoring for grades 9–12. Math, Sciences, English and more. Enroll online with Doctor Getaneh.">
+  <link rel="icon" href="/logo.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: { colors: { brand: { 50:'#eef2ff',100:'#e0e7ff',500:'#6366f1',600:'#5457f0',700:'#4f46e5'} } }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-800">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-semibold text-lg">
+        <img src="/logo.svg" class="w-7 h-7 text-brand-600" alt="Logo">
+        <span>Doctor Getaneh Tutoring</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#subjects" class="hover:text-brand-700">Subjects</a>
+        <a href="#approach" class="hover:text-brand-700">Approach</a>
+        <a href="#pricing" class="hover:text-brand-700">Pricing</a>
+        <a href="#faq" class="hover:text-brand-700">FAQ</a>
+      </nav>
+      <button onclick="openForm()" class="px-4 py-2 rounded-2xl bg-brand-600 text-white hover:bg-brand-700 shadow">Register</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Personalized tutoring for Grades 9–12</h1>
+        <p class="mt-4 text-lg text-gray-600">Boost confidence and grades with expert 1‑on‑1 sessions led by <strong>Doctor Getaneh</strong>. Math, Sciences, English — online or in‑person.</p>
+        <div class="mt-8 flex gap-3">
+          <button onclick="openForm()" class="px-5 py-3 rounded-2xl bg-brand-600 text-white hover:bg-brand-700 shadow-lg">Enroll Now</button>
+          <a href="#subjects" class="px-5 py-3 rounded-2xl border hover:bg-gray-50">Explore Subjects</a>
+        </div>
+        <p class="mt-3 text-sm text-gray-500">No commitment. Quick online registration.</p>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-2 bg-brand-100 blur-2xl rounded-full"></div>
+        <div class="relative bg-white rounded-3xl shadow-xl p-6 border">
+          <img src="/logo.svg" class="w-12 h-12 text-brand-600" alt="">
+          <h2 class="mt-3 text-xl font-bold">Why students love us</h2>
+          <ul class="mt-3 space-y-2 text-gray-600 list-disc pl-5">
+            <li>Curriculum‑aligned lessons for grades 9–12</li>
+            <li>Flexible scheduling (Online, In‑Person, Hybrid)</li>
+            <li>Clear progress tracking for parents</li>
+            <li>Targeted prep for exams and finals</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subjects -->
+  <section id="subjects" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold">Subjects we tutor</h2>
+    <p class="text-gray-600">Choose one or more. We’ll tailor a plan to your goals.</p>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mt-6">
+      <div class="p-5 rounded-2xl border hover:shadow transition"><h3 class="font-semibold">Math</h3><p class="text-sm text-gray-600">Algebra, Geometry, Calculus.</p></div>
+      <div class="p-5 rounded-2xl border hover:shadow transition"><h3 class="font-semibold">Biology</h3><p class="text-sm text-gray-600">Cell biology to genetics.</p></div>
+      <div class="p-5 rounded-2xl border hover:shadow transition"><h3 class="font-semibold">Chemistry</h3><p class="text-sm text-gray-600">Stoichiometry, reactions.</p></div>
+      <div class="p-5 rounded-2xl border hover:shadow transition"><h3 class="font-semibold">Physics</h3><p class="text-sm text-gray-600">Mechanics, electricity, waves.</p></div>
+      <div class="p-5 rounded-2xl border hover:shadow transition"><h3 class="font-semibold">English</h3><p class="text-sm text-gray-600">Reading, writing, analysis.</p></div>
+      <div class="p-5 rounded-2xl border hover:shadow transition"><h3 class="font-semibold">Computer Science</h3><p class="text-sm text-gray-600">Programming fundamentals.</p></div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" class="bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-2xl font-bold">Our approach</h2>
+      <div class="grid md:grid-cols-3 gap-4 mt-6">
+        <div class="p-5 rounded-2xl bg-white border"><h3 class="font-semibold">Assess</h3><p class="text-sm text-gray-600">We start with a diagnostic to pinpoint gaps.</p></div>
+        <div class="p-5 rounded-2xl bg-white border"><h3 class="font-semibold">Plan</h3><p class="text-sm text-gray-600">We craft a personalized learning plan with milestones.</p></div>
+        <div class="p-5 rounded-2xl bg-white border"><h3 class="font-semibold">Coach</h3><p class="text-sm text-gray-600">Engaging sessions and feedback loops to build mastery.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold">Transparent pricing</h2>
+    <div class="grid md:grid-cols-3 gap-4 mt-6">
+      <div class="p-6 rounded-2xl border">
+        <h3 class="font-semibold">Starter</h3>
+        <p class="text-3xl font-extrabold mt-2">$29<span class="text-sm font-medium">/hr</span></p>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600 list-disc pl-5">
+          <li>1 subject</li><li>Online</li><li>Progress reports</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-2xl border bg-brand-50">
+        <h3 class="font-semibold">Standard</h3>
+        <p class="text-3xl font-extrabold mt-2">$39<span class="text-sm font-medium">/hr</span></p>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600 list-disc pl-5">
+          <li>Up to 2 subjects</li><li>Online/In‑Person</li><li>Priority scheduling</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-2xl border">
+        <h3 class="font-semibold">Premium</h3>
+        <p class="text-3xl font-extrabold mt-2">$49<span class="text-sm font-medium">/hr</span></p>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600 list-disc pl-5">
+          <li>All subjects</li><li>Hybrid</li><li>Exam prep bundle</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand-600 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-16 flex items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-extrabold">Ready to accelerate learning?</h2>
+        <p class="text-brand-100">Fill the quick form and we’ll confirm your first session.</p>
+      </div>
+      <button onclick="openForm()" class="px-6 py-3 rounded-2xl bg-white text-brand-700 font-semibold hover:opacity-90">Register</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-6 text-sm text-gray-600">
+      <div>
+        <div class="flex items-center gap-2 font-semibold">
+          <img src="/logo.svg" class="w-6 h-6" alt=""><span>Doctor Getaneh Tutoring</span>
+        </div>
+        <p class="mt-2">Helping students in grades 9–12 build confidence and achieve results.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900">Contact</h3>
+        <p>Email: info@doctorgetaneh.example</p>
+        <p>Phone: +1 (555) 123‑4567</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-900">Pages</h3>
+        <a href="/admin.html" class="underline">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xl border">
+      <div class="p-6 border-b flex items-center justify-between">
+        <h3 class="text-lg font-bold">Student Registration</h3>
+        <button class="p-2" onclick="closeForm()">✕</button>
+      </div>
+      <form id="regForm" class="p-6 space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm font-medium">Student Name</label>
+            <input name="student_name" required class="mt-1 w-full border rounded-xl p-2" placeholder="Full name">
+          </div>
+          <div>
+            <label class="text-sm font-medium">Email</label>
+            <input name="email" type="email" required class="mt-1 w-full border rounded-xl p-2" placeholder="name@email.com">
+          </div>
+          <div>
+            <label class="text-sm font-medium">Phone</label>
+            <input name="phone" required class="mt-1 w-full border rounded-xl p-2" placeholder="+1 555 000 0000">
+          </div>
+          <div>
+            <label class="text-sm font-medium">Grade</label>
+            <select name="grade" class="mt-1 w-full border rounded-xl p-2">
+              <option>9</option><option>10</option><option>11</option><option>12</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium">Subjects</label>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-2 mt-2">
+            <label class="flex items-center gap-2"><input type="checkbox" value="Math"> Math</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="Biology"> Biology</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="Chemistry"> Chemistry</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="Physics"> Physics</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="English"> English</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="History"> History</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="Geography"> Geography</label>
+            <label class="flex items-center gap-2"><input type="checkbox" value="Computer Science"> Computer Science</label>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm font-medium">Preferred Mode</label>
+            <select name="preferred_mode" class="mt-1 w-full border rounded-xl p-2">
+              <option>Online</option><option>In‑Person</option><option>Hybrid</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-medium">Guardian Name (optional)</label>
+            <input name="guardian_name" class="mt-1 w-full border rounded-xl p-2" placeholder="Parent/Guardian">
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium">Notes</label>
+          <textarea name="notes" rows="3" class="mt-1 w-full border rounded-xl p-2" placeholder="Availability, goals, etc."></textarea>
+        </div>
+        <div id="error" class="text-red-600 text-sm"></div>
+        <div id="success" class="text-green-600 text-sm"></div>
+        <div class="flex items-center justify-end gap-3 border-t pt-4">
+          <button type="button" class="px-4 py-2 rounded-xl border" onclick="closeForm()">Cancel</button>
+          <button class="px-4 py-2 rounded-xl bg-brand-600 text-white hover:bg-brand-700">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>
