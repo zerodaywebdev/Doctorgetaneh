@@ -10,6 +10,7 @@ import Database from "better-sqlite3";
 import { stringify } from "csv-stringify";
 import Joi from "joi";
 import { customAlphabet } from "nanoid";
+import fs from "fs";
 
 dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
@@ -39,7 +40,6 @@ app.use("/api/", limiter);
 // Database
 const dataDir = path.join(__dirname, "data");
 const dbPath = path.join(dataDir, "app.db");
-import fs from "fs";
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 const db = new Database(dbPath);
 
@@ -66,15 +66,15 @@ const registrationSchema = Joi.object({
   phone: Joi.string().min(6).max(30).required(),
   grade: Joi.number().integer().min(9).max(12).required(),
   subjects: Joi.array().items(Joi.string().valid("Math","Biology","Chemistry","Physics","English","History","Geography","Computer Science")).min(1).required(),
-  preferred_mode: Joi.string().valid("Online","In‑Person","Hybrid").required(),
+  preferred_mode: Joi.string().valid("Online","In-Person","Hybrid").required(),
   guardian_name: Joi.string().allow("", null),
   notes: Joi.string().max(1000).allow("", null)
 });
 
 const nanoid = customAlphabet("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", 8);
 
-// Static files
-app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"] }));
+// ✅ Static files served from ROOT (not /public)
+app.use(express.static(__dirname, { extensions: ["html"] }));
 
 // Health
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
@@ -161,9 +161,9 @@ app.get("/api/export.csv", requireAdmin, (req, res) => {
   stringifier.end();
 });
 
-// Fallback to index.html for root
+// ✅ Fallback to root index.html
 app.get("/", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 const PORT = process.env.PORT || 3000;
